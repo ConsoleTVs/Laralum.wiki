@@ -1,6 +1,6 @@
 ## Master Form Configuration
 
-The master form configuration can be found here ```https://github.com/ConsoleTVs/Laralum/blob/master/app/Http/Controllers/Laralum/Data/Data.php```
+The master form configuration can be found here ```app/Http/Controllers/Laralum/Data/Data.php```
 
 This file contains a very powerfull configuration for Laralum master form
 
