@@ -13,7 +13,13 @@ Official supported providers:
 - Twitter
 - Github
 
-Example configuration:
+## Features
+
+- Allows user register with only social account
+- Allows user login with only social account
+- Allows to link a social account if already registered
+
+## Example configuration:
 
 ```
 'github' => [
@@ -35,9 +41,13 @@ So for example if we're using github and our domain is https://erik.cat this is 
 ],
 ```
 
+## Create APPS
+
 ```client_id``` and ```client_secret``` can be found under the following places after you've created the app:
 
 - Github - [Create APP](https://github.com/settings/applications/new)
 - Facebook - [Create APP](https://developers.facebook.com/quickstarts/?platform=web)
 - Twitter - [Create APP](https://apps.twitter.com/app/new)
 - Github - [Create APP](https://developers.google.com/google-apps/)
+
+Once this is configured everything will be working and ready to go!
