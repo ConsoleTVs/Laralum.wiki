@@ -1,0 +1,87 @@
+## Master Form Configuration
+
+The master form configuration can be found here ```https://github.com/ConsoleTVs/Laralum/blob/master/app/Http/Controllers/Laralum/Data/Data.php```
+
+This file contains a very powerfull configuration for Laralum master form
+
+## What is it?
+
+The masterform transforms all the table columns into fancy human readable fields to edit into Laralum
+
+For example, if your users table requires a column called ```age``` and you want it available to edit in Laralum, you'll need to edit the ```users``` Master Form Configuration. To do such, look for the ```users``` index in the configuration array:
+
+```
+'users' =>  [
+        'table'     =>  'users',
+        'create'    =>  [
+            'hidden'            =>  ['id', 'su', 'active', 'banned', 'register_ip', 'activation_key', 'locale', 'remember_token', 'created_at', 'updated_at'],
+            'default_random'    =>  ['password'],
+            'confirmed'         =>  ['password'],
+            'encrypted'         =>  [],
+            'hashed'            =>  ['password'],
+            'masked'            =>  ['password'],
+            'code'              =>  [],
+            'wysiwyg'           =>  [],
+            'validator'         =>  [
+                'name'              => 'required|max:255',
+                'email'             => 'required|email|unique:users',
+                'password'          => 'confirmed|min:6',
+                'country_code'      => 'required',
+            ],
+        ],
+        'edit'      =>  [
+            'hidden'            =>  ['id', 'su', 'email', 'register_ip', 'activation_key', 'locale', 'remember_token', 'created_at', 'updated_at'],
+            'su_hidden'         =>  ['name', 'active', 'banned', 'password', 'country_code'],
+            'empty'             =>  ['password'],
+            'default_random'    =>  [],
+            'confirmed'         =>  ['password'],
+            'encrypted'         =>  [],
+            'hashed'            =>  ['password'],
+            'masked'            =>  ['password'],
+            'code'              =>  [],
+            'wysiwyg'           =>  [],
+            'validator'         =>  [
+                'name'              => 'sometimes|required|max:255',
+                'password'          => 'sometimes|confirmed|min:6',
+                'country_code'      => 'sometimes|required',
+            ],
+        ],
+    ],
+```
+
+There are lots of configurations but fear not!
+
+All the fields are explained in the file:
+
+```
+/*
++---------------------------------------------------------------------------+
+| Laralum Data Configuration												|
++---------------------------------------------------------------------------+
+|                                                               			|
+| * Available settings:                  									|
+|																			|
+| table: The table name 												    +-------------+
+| hidden: Columns that will not be displayed in the edit form, and they won't be updated +----------------------------+
+| empty: Columns that will not have their current value when editing them (eg: password field is hidden in the model) |
+| confirmed: fields that will need to be confirmed twice                                                              +-+
+| encrypted: Fields that will be encrypted using: Crypt::encrypt(); when they are saved and decrypted when editing them +---------------------------+
+| hashed: Fields that will be hashed when they are saved in the database, will be empty on editing, and if saved as empty they will not be modified |
+| masked: Fields that will be displayed as a type='password', so their content when beeing modified won't be visible +------------------------------+
+| default_random: Fields that if no data is set, they will be randomly generated (10 characters) +-------------------+
+| su_hidden: Columns that will be added to the hidden array if the user is su +------------------+
+| code: Fields that can be edited using a code editor                       +-+
+| wysiwyg: Fields that can be edited using a wysiwyg editor                 |
+| validator: validator settings when executing: $this->validate();          |
+| relations: a relationship between a column and a table, or a dropdown     |
+|																			|
+| Note: Do not change the first index               						|
+|																			|
++---------------------------------------------------------------------------+
+|																			|
+| This file allows you to setup all the information                         |
+| to be able to manage your app without problems            				|
+|																			|
++---------------------------------------------------------------------------+
+*/
+```
