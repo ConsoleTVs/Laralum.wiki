@@ -142,3 +142,43 @@ Inside the relationship each array key will be the column and inside of it you m
 *value* is the column of the selected input that will be stored into the database
 
 *show* is the column of the selected input that will be shown to the administrator in the master form
+
+## Using dropdowns
+
+Dropdowns are used to force a column to have x values.
+
+For example, imagine a column called ```my_column``` that can only have ```1``` ```2``` ```3``` as posible values.
+
+Instead of showing the field and manually change that you can make use of the relationship using dropdowns
+
+create your own dropdown here: ```app/Http/Controllers/Laralum/Data/Dropdowns.php``` 
+
+Example:
+
+```
+'my_dropdown'  =>  [
+        //Add all dropdown options
+        [
+            'value'     =>  1,
+            'show'      =>  "My first option",
+        ],
+        [
+            'value'     =>  2,
+            'show'      =>  "My second option",
+        ],
+        [
+            'value'     =>  3,
+            'show'      =>  "My third option",
+        ],
+    ],
+```
+
+After it's done you just need to call it into the relationship's array:
+
+```
+'my_column'    =>  [
+                        'data'  =>  Laralum::dropdown('my_dropdown'),
+                        'value' =>  'value',
+                        'show'  =>  'show',
+                    ],
+```
