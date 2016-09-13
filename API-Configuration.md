@@ -20,8 +20,11 @@ This configuration is used to determine what tables are going to be shown and ho
     ],
 ```
 
-*users* is the table name, *show* is the fields that will be shown from the table
-rows and *enabled* determines if it's enabled or not
+*users* is the table name
+
+*show* is the fields that will be shown from the table rows
+
+*enabled* determines if it's enabled or not
 
 ## Usage
 
