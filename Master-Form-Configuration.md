@@ -8,6 +8,8 @@ This file contains a very powerfull configuration for Laralum master form
 
 The masterform transforms all the table columns into fancy human readable fields to edit into Laralum
 
+## Configuration
+
 For example, if your users table requires a column called ```age``` and you want it available to edit in Laralum, you'll need to edit the ```users``` Master Form Configuration. To do such, look for the ```users``` index in the configuration array:
 
 ```
@@ -85,3 +87,56 @@ All the fields are explained in the file:
 +---------------------------------------------------------------------------+
 */
 ```
+
+You simply need to add the column to the group you wish and it will be correctly formated to be shown.
+
+
+## Relationships
+
+More complex settings can be found by using the "relationships"
+
+Relationships are made to link tables or dropdowns to the column. For example:
+
+In our ```user_settings``` table we make use of a dropdown and we make use of a realtionshop object:
+
+```
+'users_settings' => [
+        'table' =>  'users_settings',
+        'edit'      =>  [
+            'hidden'            =>  ['id', 'created_at', 'updated_at'],
+            'empty'             =>  [],
+            'default_random'    =>  [],
+            'confirmed'         =>  [],
+            'encrypted'         =>  [],
+            'hashed'            =>  [],
+            'masked'            =>  [],
+            'code'              =>  [],
+            'wysiwyg'           =>  [],
+            'relations'         =>  [
+                    'default_role'  =>  [
+                        'data'  =>  Laralum::roles(),
+                        'value' =>  'id',
+                        'show'  =>  'name',
+                    ],
+                    'default_active'    =>  [
+                        'data'  =>  Laralum::dropdown('users_default_active'),
+                        'value' =>  'value',
+                        'show'  =>  'show',
+                    ],
+            ],
+            'validator'         =>  [
+                'default_role'      => 'sometimes|required',
+                'location'          => 'sometimes|required',
+                'register_enabled'  => 'sometimes|required',
+                'default_active'    => 'sometimes|required',
+                'welcome_email'     => 'sometimes|required',
+            ],
+        ],
+    ],
+```
+
+Inside the relationship each array key will be the column and inside of it you must specify the data, the value and the show
+
+*data* contains an object, for example ```Laralum::roles()``` will return the same as ```App\Role::all()```
+*value* is the column of the selected input that will be stored into the database
+*show* is the column of the selected input that will be shown to the administrator in the master form
