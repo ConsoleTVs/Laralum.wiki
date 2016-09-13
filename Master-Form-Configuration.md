@@ -6,7 +6,7 @@ This file contains a very powerfull configuration for Laralum master form
 
 ## What is it?
 
-The masterform transforms all the table columns into fancy human readable fields to edit into Laralum
+The Master Form transforms all the table columns into fancy human readable fields to edit into Laralum
 
 ## Configuration
 
