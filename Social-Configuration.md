@@ -29,7 +29,7 @@ Official supported providers:
 ],
 ```
 
-**NOTE** The call back URL you'll need to provite is found under /social/{provider}/callback
+**NOTE** The call back URL you'll need to provite is found under ```/social/{provider}/callback```
 
 So for example if we're using github and our domain is https://erik.cat this is our config:
 
