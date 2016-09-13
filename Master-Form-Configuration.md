@@ -138,5 +138,7 @@ In our ```user_settings``` table we make use of a dropdown and we make use of a 
 Inside the relationship each array key will be the column and inside of it you must specify the data, the value and the show
 
 *data* contains an object, for example ```Laralum::roles()``` will return the same as ```App\Role::all()```
+
 *value* is the column of the selected input that will be stored into the database
+
 *show* is the column of the selected input that will be shown to the administrator in the master form
