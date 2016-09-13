@@ -177,8 +177,8 @@ After it's done you just need to call it into the relationship's array:
 
 ```
 'my_column'    =>  [
-                        'data'  =>  Laralum::dropdown('my_dropdown'),
-                        'value' =>  'value',
-                        'show'  =>  'show',
-                    ],
+    'data'  =>  Laralum::dropdown('my_dropdown'),
+    'value' =>  'value',
+    'show'  =>  'show',
+],
 ```
